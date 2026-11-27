@@ -1,4 +1,4 @@
-# ♻️ ReciclaBrasil v3.0 — Plataforma Auditada de Reciclagem & Observatório de E-Waste
+# ♻️ ReciclaBrasil v2.0 — Plataforma Auditada de Reciclagem & Observatório de E-Waste
 
 Uma plataforma web moderna, acessível, responsiva e completa para mapeamento de ecopontos de reciclagem e conscientização sobre o descarte responsável de resíduos, com foco especial em **Lixo Eletrônico (E-Waste)**.
 
