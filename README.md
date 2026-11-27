@@ -76,54 +76,7 @@ Abra seu navegador no endereço: **`http://localhost:8000`**
 
 ---
 
-## 📤 Como Subir este Projeto para o GitHub
 
-### Método 1: Pelo Terminal / Linha de Comando (Recomendado)
-
-1. Crie um novo repositório no seu GitHub (exemplo: `recicla-brasil-v2`).
-2. No seu terminal, dentro da pasta `reciclabrasil-github`, execute os seguintes comandos:
-
-```bash
-# 1. Inicializa o repositório Git local
-git init
-
-# 2. Adiciona todos os arquivos ao controle de versão
-git add .
-
-# 3. Cria o primeiro commit
-git commit -m "feat: release v2.0 - auditoria de pontos, observatório e-waste e local storage"
-
-# 4. Define o branch principal como main
-git branch -M main
-
-# 5. Vincula o seu repositório remoto do GitHub (substitua com o link do seu repositório)
-git remote add origin https://github.com/SEU-USUARIO/recicla-brasil-v2.git
-
-# 6. Envia os arquivos para o GitHub
-git push -u origin main
-```
-
----
-
-### Método 2: Pelo Navegador (Sem Terminal / Upload Manual)
-
-1. Acesse [github.com/new](https://github.com/new) e crie um novo repositório (ex: `recicla-brasil-v2`). Deixe desmarcada a opção "Add a README file".
-2. Na página inicial do repositório vazio, clique em **"uploading an existing file"** (ou "Upload files").
-3. Arraste todos os arquivos da pasta (`index.html`, `README.md`, `LICENSE`, `.gitignore`, e as pastas `css` e `js`).
-4. Digite a mensagem de commit: `feat: release v2.0` e clique no botão verde **"Commit changes"**.
-
----
-
-## 🌐 Como Ativar o GitHub Pages (Hospedagem Gratuita na Web)
-
-Você pode colocar seu site no ar gratuitamente pelo próprio GitHub:
-
-1. Acesse o seu repositório no GitHub.
-2. Vá na aba **Settings** (Configurações) > menu lateral **Pages**.
-3. Em **Branch**, selecione `main` e a pasta `/ (root)`.
-4. Clique em **Save**.
-5. Aguarde cerca de 1 a 2 minutos. O GitHub gerará um link público para o seu site, no formato:
-   `https://SEU-USUARIO.github.io/recicla-brasil-v2/`
 
 ---
 
