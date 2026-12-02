@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
 
   <!-- ========================================================================
        Cabeçalho e Navegação Principal
@@ -25,7 +26,7 @@
     <div class="container header-content">
       <!-- Logotipo com Badge da Versão 2.0 -->
       <a href="#inicio" class="logo" aria-label="ReciclaBrasil Página Inicial">
-        <div class="logo-icon">♻️</div>
+        <div class="logo-icon" aria-hidden="true">♻️</div>
         <span>ReciclaBrasil</span>
       </a>
 
@@ -44,25 +45,25 @@
       <!-- Ações do Cabeçalho: Botão de Auditoria e Sugerir Ponto -->
       <div class="header-actions">
         <!-- Botão do Painel de Auditoria com Contador de Pendências -->
-        <button class="btn-audit" onclick="abrirPainelAuditoria()" title="Painel de Auditoria e Validação de Pontos">
-          <span>🛡️ Auditoria</span>
-          <span class="badge-counter" id="badge-pendentes" style="display: none;">0</span>
+        <button type="button" class="btn-audit" onclick="abrirPainelAuditoria()" title="Painel de Auditoria e Validação de Pontos">
+          <span aria-hidden="true">🛡️</span> Auditoria
+          <span class="badge-counter" id="badge-pendentes" style="display: none;" aria-label="pontos pendentes">0</span>
         </button>
 
         <!-- Botão de Cadastro Público -->
-        <button class="btn btn-primary btn-sm" onclick="abrirModalCadastro()" aria-label="Sugerir novo ponto de coleta">
-          <span>➕</span> Sugerir Ponto
+        <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalCadastro()" title="Sugerir novo ponto de coleta">
+          <span aria-hidden="true">➕</span> Sugerir Ponto
         </button>
 
         <!-- Alternador de Menu para Telas Menores -->
-        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menu">
-          ☰
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir Menu" aria-expanded="false" aria-controls="nav-links">
+          <span aria-hidden="true">☰</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="conteudo-principal">
     <!-- ======================================================================
          Seção Hero (Apresentação v2.0 e Métricas Principais)
          ====================================================================== -->
@@ -95,7 +96,7 @@
             <span class="stat-label">Ton E-lixo / Ano (BR)</span>
           </div>
           <div class="stat-item">
-            <span class="stat-number" id="stat-pendentes" style="color: var(--accent-amber);">3</span>
+            <span class="stat-number" id="stat-pendentes" style="color: #b45309;">3</span>
             <span class="stat-label">Em Fila de Auditoria</span>
           </div>
         </div>
@@ -105,12 +106,12 @@
     <!-- ======================================================================
          Painel de Busca e Filtros Interativos
          ====================================================================== -->
-    <section class="search-filter-section" id="filtros">
+    <section class="search-filter-section" id="filtros" aria-label="Busca e filtros de pontos de coleta">
       <div class="container">
         <div class="search-bar-wrap">
           <!-- Campo de Busca Textual Instantânea -->
           <div class="search-input-group">
-            <span class="search-icon">🔍</span>
+            <span class="search-icon" aria-hidden="true">🔍</span>
             <input type="text" 
                    id="search-input" 
                    class="search-input" 
@@ -125,14 +126,14 @@
 
           <!-- Alternador de Modos de Visualização -->
           <div class="view-mode-toggle" role="group" aria-label="Alternar exibição">
-            <button class="view-btn active" data-mode="split" title="Visualização Dividida">Dividido</button>
-            <button class="view-btn" data-mode="map" title="Apenas Mapa">Mapa</button>
-            <button class="view-btn" data-mode="list" title="Apenas Lista">Lista</button>
+            <button type="button" class="view-btn active" data-mode="split" aria-pressed="true" title="Visualização Dividida">Dividido</button>
+            <button type="button" class="view-btn" data-mode="map" aria-pressed="false" title="Apenas Mapa">Mapa</button>
+            <button type="button" class="view-btn" data-mode="list" aria-pressed="false" title="Apenas Lista">Lista</button>
           </div>
         </div>
 
         <!-- Chips de Seleção de Categorias com Destaque para Eletrônicos -->
-        <div class="category-chips" id="category-chips" role="tablist" aria-label="Filtrar por material">
+        <div class="category-chips" id="category-chips" role="group" aria-label="Filtrar por material">
           <!-- Gerado via JavaScript -->
         </div>
       </div>
@@ -141,16 +142,16 @@
     <!-- ======================================================================
          Seção Principal: Mapa Interativo e Lista de Ecopontos Auditados
          ====================================================================== -->
-    <section class="map-view-section" id="mapa">
+    <section class="map-view-section" id="mapa" aria-label="Mapa e lista de ecopontos">
       <div class="container">
         <div class="app-grid">
           
           <!-- Coluna 1: Mapa Georreferenciado -->
           <div class="map-card">
             <div class="map-card-header">
-              <div class="map-card-title">
-                <span>🗺️</span> Mapa de Pontos Auditados
-              </div>
+              <h2 class="map-card-title">
+                <span aria-hidden="true">🗺️</span> Mapa de Pontos Auditados
+              </h2>
               <span style="font-size: 0.85rem; color: var(--text-muted);">
                 Pinos roxos: aceitam lixo eletrônico
               </span>
@@ -160,13 +161,14 @@
               ℹ️ O mapa interativo requer conexão para carregar os azulejos do OpenStreetMap. Todas as buscas, filtros e informações funcionam normalmente na lista ao lado!
             </div>
 
-            <div id="map"></div>
+            <div id="map" role="region" aria-label="Mapa interativo de pontos de reciclagem"></div>
           </div>
 
           <!-- Coluna 2: Lista de Pontos Auditados -->
           <div class="points-list-pane">
+            <h2 class="sr-only">Lista de Pontos de Coleta Auditados</h2>
             <div class="points-header-bar">
-              <div class="points-counter">
+              <div class="points-counter" aria-live="polite">
                 Mostrando <span id="points-count">0</span> locais validados
               </div>
             </div>
@@ -233,7 +235,7 @@
               <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="ewaste-br-taxa-bar" style="width: 3%;"></div>
               </div>
-              <small style="color: var(--text-light); display: block; margin-top: 4px;">
+              <small style="color: var(--text-muted); display: block; margin-top: 4px;">
                 97% do e-lixo brasileiro não passa por reciclagem formal certificada.
               </small>
             </div>
@@ -275,7 +277,7 @@
               <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="ewaste-mu-taxa-bar" style="width: 22.3%;"></div>
               </div>
-              <small style="color: var(--text-light); display: block; margin-top: 4px;">
+              <small style="color: var(--text-muted); display: block; margin-top: 4px;">
                 Apenas 1/5 do e-lixo mundial é recolhido e reciclado de forma documentada.
               </small>
             </div>
@@ -328,10 +330,10 @@
         </div>
 
         <!-- Filtros Rápidos de Escopo (Todas / Brasil / Mundo) -->
-        <div class="initiatives-filters">
-          <button class="init-filter-btn active" data-scope="todos">Todas as Iniciativas</button>
-          <button class="init-filter-btn" data-scope="brasil">🇧🇷 Brasil</button>
-          <button class="init-filter-btn" data-scope="mundo">🌐 Internacionais</button>
+        <div class="initiatives-filters" role="group" aria-label="Filtrar iniciativas por escopo">
+          <button type="button" class="init-filter-btn active" data-scope="todos" aria-pressed="true">Todas as Iniciativas</button>
+          <button type="button" class="init-filter-btn" data-scope="brasil" aria-pressed="false"><span aria-hidden="true">🇧🇷</span> Brasil</button>
+          <button type="button" class="init-filter-btn" data-scope="mundo" aria-pressed="false"><span aria-hidden="true">🌐</span> Internacionais</button>
         </div>
 
         <!-- Grid de Cards de Iniciativas -->
@@ -421,7 +423,7 @@
           <!-- Card Azul: Papel -->
           <article class="guide-card" style="border-top-color: #2563eb;">
             <div class="guide-card-top">
-              <div class="guide-icon-box">📄</div>
+              <div class="guide-icon-box" aria-hidden="true">📄</div>
               <div>
                 <h3 class="guide-material-title">Papel e Papelão</h3>
                 <span class="guide-color-pill" style="background: #2563eb;">Lixeira Azul</span>
@@ -441,7 +443,7 @@
           <!-- Card Vermelho: Plástico -->
           <article class="guide-card" style="border-top-color: #dc2626;">
             <div class="guide-card-top">
-              <div class="guide-icon-box">🧴</div>
+              <div class="guide-icon-box" aria-hidden="true">🧴</div>
               <div>
                 <h3 class="guide-material-title">Plásticos</h3>
                 <span class="guide-color-pill" style="background: #dc2626;">Lixeira Vermelha</span>
@@ -461,10 +463,10 @@
           <!-- Card Amarelo: Metal -->
           <article class="guide-card" style="border-top-color: #ca8a04;">
             <div class="guide-card-top">
-              <div class="guide-icon-box">🥫</div>
+              <div class="guide-icon-box" aria-hidden="true">🥫</div>
               <div>
                 <h3 class="guide-material-title">Metais</h3>
-                <span class="guide-color-pill" style="background: #ca8a04;">Lixeira Amarela</span>
+                <span class="guide-color-pill" style="background: #facc15; color: #0f172a;">Lixeira Amarela</span>
               </div>
             </div>
             <ul class="guide-list">
@@ -479,12 +481,12 @@
           </article>
 
           <!-- Card Verde: Vidro -->
-          <article class="guide-card" style="border-top-color: #16a34a;">
+          <article class="guide-card" style="border-top-color: #15803d;">
             <div class="guide-card-top">
-              <div class="guide-icon-box">🍾</div>
+              <div class="guide-icon-box" aria-hidden="true">🍾</div>
               <div>
                 <h3 class="guide-material-title">Vidros</h3>
-                <span class="guide-color-pill" style="background: #16a34a;">Lixeira Verde</span>
+                <span class="guide-color-pill" style="background: #15803d;">Lixeira Verde</span>
               </div>
             </div>
             <ul class="guide-list">
@@ -505,17 +507,17 @@
   <!-- ========================================================================
        NOVO: Modal do Painel de Auditoria e Moderação de Pontos
        ======================================================================== -->
-  <div class="audit-modal-overlay" id="modal-auditoria" role="dialog" aria-modal="true" aria-labelledby="audit-title">
+  <div class="audit-modal-overlay" id="modal-auditoria" role="dialog" aria-modal="true" aria-labelledby="audit-title" aria-hidden="true">
     <div class="audit-modal-window">
       <div class="audit-modal-header">
-        <div class="audit-modal-title" id="audit-title">
-          <span>🛡️</span>
+        <h2 class="audit-modal-title" id="audit-title">
+          <span aria-hidden="true">🛡️</span>
           <span>Painel de Auditoria e Moderação (<span id="audit-queue-count">0</span>)</span>
-        </div>
-        <button class="modal-close-btn" onclick="fecharPainelAuditoria()" aria-label="Fechar painel">✖</button>
+        </h2>
+        <button type="button" class="modal-close-btn" onclick="fecharPainelAuditoria()" aria-label="Fechar painel"><span aria-hidden="true">✖</span></button>
       </div>
 
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.88rem; color: #475569;">
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.88rem; color: #334155;">
         <strong>Instruções do Auditor:</strong> Novos pontos sugeridos pelos usuários ficam retidos aqui. Revise as coordenadas, endereço e materiais antes de validar. Ao clicar em <strong>"Validar e Publicar"</strong>, o ponto entra imediatamente no mapa público e na lista de ecopontos da plataforma.
       </div>
 
@@ -525,7 +527,7 @@
       </div>
 
       <div style="display: flex; justify-content: flex-end; margin-top: 1.75rem;">
-        <button class="btn btn-outline" onclick="fecharPainelAuditoria()">Fechar Painel</button>
+        <button type="button" class="btn btn-outline" onclick="fecharPainelAuditoria()">Fechar Painel</button>
       </div>
     </div>
   </div>
@@ -533,15 +535,15 @@
   <!-- ========================================================================
        Modal Público para Sugerir Novo Ponto (Envia para Auditoria)
        ======================================================================== -->
-  <div class="modal-overlay" id="modal-cadastro" role="dialog" aria-modal="true" aria-labelledby="modal-cadastro-title">
+  <div class="modal-overlay" id="modal-cadastro" role="dialog" aria-modal="true" aria-labelledby="modal-cadastro-title" aria-hidden="true">
     <div class="modal-window">
       <div class="modal-header">
-        <h3 class="modal-title" id="modal-cadastro-title">Sugerir Ponto de Coleta</h3>
-        <button class="modal-close-btn" onclick="fecharModalCadastro()" aria-label="Fechar">✖</button>
+        <h2 class="modal-title" id="modal-cadastro-title">Sugerir Ponto de Coleta</h2>
+        <button type="button" class="modal-close-btn" onclick="fecharModalCadastro()" aria-label="Fechar"><span aria-hidden="true">✖</span></button>
       </div>
 
       <div class="notice-box">
-        <span>🛡️</span>
+        <span aria-hidden="true">🛡️</span>
         <span>
           <strong>Processo Auditado:</strong> Sua sugestão passará por verificação da moderação antes de ser publicada no mapa oficial.
         </span>
@@ -591,8 +593,8 @@
           </div>
         </div>
 
-        <div class="form-group">
-          <label>Materiais que o Local Aceita *</label>
+        <fieldset class="form-group form-fieldset">
+          <legend class="form-legend">Materiais que o Local Aceita *</legend>
           <div class="checkbox-materials-grid">
             <label class="checkbox-chip">
               <input type="checkbox" name="categorias" value="eletronico" checked> 💻 Lixo Eletrônico
@@ -619,7 +621,7 @@
               <input type="checkbox" name="categorias" value="organico"> 🌿 Orgânicos
             </label>
           </div>
-        </div>
+        </fieldset>
 
         <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
           <button type="button" class="btn btn-outline" onclick="fecharModalCadastro()">Cancelar</button>
@@ -632,11 +634,11 @@
   <!-- ========================================================================
        Modal de Edição de Ponto Pendente (Uso do Auditor)
        ======================================================================== -->
-  <div class="modal-overlay" id="modal-edicao" role="dialog" aria-modal="true" aria-labelledby="modal-edicao-title">
+  <div class="modal-overlay" id="modal-edicao" role="dialog" aria-modal="true" aria-labelledby="modal-edicao-title" aria-hidden="true">
     <div class="modal-window">
       <div class="modal-header">
-        <h3 class="modal-title" id="modal-edicao-title">Editar Dados Antes de Aprovar</h3>
-        <button class="modal-close-btn" onclick="fecharModalEdicao()" aria-label="Fechar">✖</button>
+        <h2 class="modal-title" id="modal-edicao-title">Editar Dados Antes de Aprovar</h2>
+        <button type="button" class="modal-close-btn" onclick="fecharModalEdicao()" aria-label="Fechar"><span aria-hidden="true">✖</span></button>
       </div>
 
       <form id="form-editar-ponto">
@@ -672,8 +674,8 @@
           </div>
         </div>
 
-        <div class="form-group">
-          <label>Materiais Aceitos *</label>
+        <fieldset class="form-group form-fieldset">
+          <legend class="form-legend">Materiais Aceitos *</legend>
           <div class="checkbox-materials-grid">
             <label class="checkbox-chip">
               <input type="checkbox" name="categorias" value="eletronico"> 💻 Eletrônico
@@ -700,7 +702,7 @@
               <input type="checkbox" name="categorias" value="organico"> 🌿 Orgânico
             </label>
           </div>
-        </div>
+        </fieldset>
 
         <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
           <button type="button" class="btn btn-outline" onclick="fecharModalEdicao()">Cancelar</button>
@@ -711,7 +713,7 @@
   </div>
 
   <!-- Contêiner Flutuante de Toasts de Notificação -->
-  <div class="toast-container" id="toast-container"></div>
+  <div class="toast-container" id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ========================================================================
        Rodapé da Aplicação v2.0
@@ -721,7 +723,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="logo" style="color: white;">
-            <div class="logo-icon">♻️</div>
+            <div class="logo-icon" aria-hidden="true">♻️</div>
             <span>ReciclaBrasil</span>
             <span class="logo-badge" style="background: var(--tech-600);">v2.0</span>
           </div>
@@ -731,7 +733,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Navegação</h4>
+          <h2>Navegação</h2>
           <ul>
             <li><a href="#inicio">Início</a></li>
             <li><a href="#mapa">Mapa de Pontos</a></li>
@@ -741,22 +743,22 @@
         </div>
 
         <div class="footer-col">
-          <h4>Auditoria & Gestão</h4>
+          <h2>Auditoria & Gestão</h2>
           <ul>
-            <li><a href="javascript:void(0)" onclick="abrirPainelAuditoria()">Painel de Moderação</a></li>
-            <li><a href="javascript:void(0)" onclick="abrirModalCadastro()">Sugerir Ecoponto</a></li>
+            <li><button type="button" class="footer-link-btn" onclick="abrirPainelAuditoria()">Painel de Moderação</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="abrirModalCadastro()">Sugerir Ecoponto</button></li>
             <li><a href="#calculadora">Calculadora de Impacto</a></li>
             <li><a href="#guia">Padrão CONAMA</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Fontes & Parcerias</h4>
+          <h2>Fontes & Parcerias</h2>
           <ul>
-            <li><a href="https://ewastemonitor.info" target="_blank" rel="noopener">Global E-waste Monitor ↗</a></li>
-            <li><a href="https://greeneletron.org.br" target="_blank" rel="noopener">Green Eletron ↗</a></li>
-            <li><a href="https://abree.org.br" target="_blank" rel="noopener">ABREE Brasil ↗</a></li>
-            <li><a href="https://weee-forum.org" target="_blank" rel="noopener">WEEE Forum Internacional ↗</a></li>
+            <li><a href="https://ewastemonitor.info" target="_blank" rel="noopener noreferrer">Global E-waste Monitor <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://greeneletron.org.br" target="_blank" rel="noopener noreferrer">Green Eletron <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://abree.org.br" target="_blank" rel="noopener noreferrer">ABREE Brasil <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a></li>
+            <li><a href="https://weee-forum.org" target="_blank" rel="noopener noreferrer">WEEE Forum Internacional <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a></li>
           </ul>
         </div>
       </div>
