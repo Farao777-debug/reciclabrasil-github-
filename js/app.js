@@ -246,14 +246,19 @@ function atualizarMarcadoresMapa(pontosFiltrados) {
           cursor: pointer;
           transition: transform 0.2s;
         " title="${ponto.nome}">
-          ${iconeMarcador}
+          <span aria-hidden="true">${iconeMarcador}</span>
+          <span class="sr-only">${ponto.nome}</span>
         </div>
       `,
       iconSize: [34, 34],
       iconAnchor: [17, 17]
     });
 
-    const marcador = L.marker([ponto.lat, ponto.lng], { icon: customIcon });
+    const marcador = L.marker([ponto.lat, ponto.lng], {
+      icon: customIcon,
+      title: ponto.nome,
+      alt: ponto.nome
+    });
 
     // Gera badges de categorias
     const tagsHtml = ponto.categorias.map(catId => {
@@ -266,16 +271,17 @@ function atualizarMarcadoresMapa(pontosFiltrados) {
         <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 4px;">
           <span style="background: #d1fae5; color: #065f46; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 9999px;">✔ APROVADO</span>
         </div>
-        <h4 style="margin: 0 0 6px; font-size: 14px; font-weight: 800; color: #0f172a;">${ponto.nome}</h4>
-        <p style="margin: 0 0 6px; font-size: 12px; color: #64748b;">📍 ${ponto.endereco}</p>
-        <p style="margin: 0 0 8px; font-size: 12px; color: #059669; font-weight: 600;">⏰ ${ponto.horario || 'Horário comercial'}</p>
+        <h3 style="margin: 0 0 6px; font-size: 14px; font-weight: 800; color: #0f172a;">${ponto.nome}</h3>
+        <p style="margin: 0 0 6px; font-size: 12px; color: #475569;"><span aria-hidden="true">📍</span> ${ponto.endereco}</p>
+        <p style="margin: 0 0 8px; font-size: 12px; color: #047857; font-weight: 600;"><span aria-hidden="true">⏰</span> ${ponto.horario || 'Horário comercial'}</p>
         <div style="margin-bottom: 10px;">${tagsHtml}</div>
         <div style="display: flex; gap: 6px;">
           <a href="https://www.google.com/maps/dir/?api=1&destination=${ponto.lat},${ponto.lng}" 
              target="_blank" 
-             rel="noopener"
-             style="background: #059669; color: white; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; text-decoration: none; text-align: center; flex: 1;">
-             Como Chegar ↗
+             rel="noopener noreferrer"
+             aria-label="Como Chegar a ${ponto.nome} (abre em nova aba)"
+             style="background: #047857; color: white; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; text-decoration: none; text-align: center; flex: 1;">
+             Como Chegar <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -340,17 +346,19 @@ function renderizarChipsCategorias() {
   if (!container || !window.ReciclaBrasilV2Data) return;
 
   container.innerHTML = `
-    <button class="chip active" data-category="todos">
-      <span>🌐</span> Todos os Materiais
+    <button type="button" class="chip active" data-category="todos" aria-pressed="true">
+      <span aria-hidden="true">🌐</span> Todos os Materiais
     </button>
   `;
 
   window.ReciclaBrasilV2Data.CATEGORIAS.forEach(cat => {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'chip';
+    btn.setAttribute('aria-pressed', 'false');
     if (cat.id === 'eletronico') btn.style.borderColor = 'var(--tech-500)';
     btn.dataset.category = cat.id;
-    btn.innerHTML = `<span>${cat.icone}</span> ${cat.nome}`;
+    btn.innerHTML = `<span aria-hidden="true">${cat.icone}</span> ${cat.nome}`;
     container.appendChild(btn);
   });
 }
@@ -413,11 +421,11 @@ function renderizarListaPontos(pontos) {
 
   if (pontos.length === 0) {
     container.innerHTML = `
-      <div style="text-align: center; padding: 3rem 1rem; color: #64748b;">
-        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔍</div>
-        <h4 style="font-weight: 700; margin-bottom: 0.25rem;">Nenhum ponto encontrado</h4>
+      <div style="text-align: center; padding: 3rem 1rem; color: #475569;">
+        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;" aria-hidden="true">🔍</div>
+        <h3 style="font-weight: 700; margin-bottom: 0.25rem; color: #0f172a;">Nenhum ponto encontrado</h3>
         <p style="font-size: 0.9rem;">Tente ajustar os filtros ou sugerir um novo local para validação.</p>
-        <button class="btn btn-primary btn-sm" onclick="abrirModalCadastro()" style="margin-top: 1rem;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalCadastro()" style="margin-top: 1rem;">
           + Sugerir Novo Ponto
         </button>
       </div>
@@ -431,7 +439,7 @@ function renderizarListaPontos(pontos) {
       const isEwaste = catId === 'eletronico';
       return `
         <span class="material-tag ${isEwaste ? 'highlight-ewaste' : ''}" title="${cat ? cat.nome : catId}">
-          ${cat ? cat.icone : '♻️'} ${cat ? cat.nome : catId}
+          <span aria-hidden="true">${cat ? cat.icone : '♻️'}</span> ${cat ? cat.nome : catId}
         </span>
       `;
     }).join('');
@@ -441,24 +449,24 @@ function renderizarListaPontos(pontos) {
         <div class="point-card-top">
           <div>
             <h3 class="point-name">${ponto.nome}</h3>
-            <span class="point-badge-validated">✔ Auditado e Oficial</span>
+            <span class="point-badge-validated"><span aria-hidden="true">✔</span> Auditado e Oficial</span>
           </div>
           <div class="point-rating" title="Avaliação">
-            ⭐ ${ponto.avaliacao ? ponto.avaliacao.toFixed(1) : '5.0'}
+            <span aria-hidden="true">⭐</span> ${ponto.avaliacao ? ponto.avaliacao.toFixed(1) : '5.0'}
           </div>
         </div>
 
         <p class="point-address">
-          <span>📍</span> ${ponto.endereco}
+          <span aria-hidden="true">📍</span> ${ponto.endereco}
         </p>
 
         <div class="point-meta">
           <span class="point-meta-item">
-            <span>⏰</span> ${ponto.horario || 'Seg–Sáb'}
+            <span aria-hidden="true">⏰</span> ${ponto.horario || 'Seg–Sáb'}
           </span>
           ${ponto.telefone ? `
             <span class="point-meta-item">
-              <span>📞</span> ${ponto.telefone}
+              <span aria-hidden="true">📞</span> ${ponto.telefone}
             </span>
           ` : ''}
         </div>
@@ -468,14 +476,15 @@ function renderizarListaPontos(pontos) {
         </div>
 
         <div class="point-actions">
-          <button class="btn btn-primary btn-sm" onclick="focarPontoNoMapa(${ponto.id})">
-            <span>🗺️</span> Ver no Mapa
+          <button type="button" class="btn btn-primary btn-sm" onclick="focarPontoNoMapa(${ponto.id})" aria-label="Ver no Mapa: ${ponto.nome}">
+            <span aria-hidden="true">🗺️</span> Ver no Mapa
           </button>
           <a href="https://www.google.com/maps/dir/?api=1&destination=${ponto.lat},${ponto.lng}" 
              target="_blank" 
-             rel="noopener"
+             rel="noopener noreferrer"
+             aria-label="Como Chegar a ${ponto.nome} (abre em nova aba)"
              class="btn btn-outline btn-sm">
-            <span>↗</span> Como Chegar
+            <span aria-hidden="true">↗</span> Como Chegar
           </a>
         </div>
       </article>
@@ -507,6 +516,7 @@ function abrirPainelAuditoria() {
   const modal = document.getElementById('modal-auditoria');
   if (modal) {
     modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     renderizarFilaAuditoria();
   }
@@ -519,6 +529,7 @@ function fecharPainelAuditoria() {
   const modal = document.getElementById('modal-auditoria');
   if (modal) {
     modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 }
@@ -537,10 +548,10 @@ function renderizarFilaAuditoria() {
   if (fila.length === 0) {
     container.innerHTML = `
       <div class="audit-empty-state">
-        <div class="audit-empty-icon">🎉</div>
-        <h4 style="font-weight: 800; font-size: 1.2rem; color: #0f172a; margin-bottom: 0.35rem;">
+        <div class="audit-empty-icon" aria-hidden="true">🎉</div>
+        <h3 style="font-weight: 800; font-size: 1.2rem; color: #0f172a; margin-bottom: 0.35rem;">
           Tudo em dia! Fila de Auditoria Zerada
-        </h4>
+        </h3>
         <p style="font-size: 0.95rem;">Todos os pontos sugeridos foram validados e estão ativos no mapa.</p>
       </div>
     `;
@@ -557,26 +568,26 @@ function renderizarFilaAuditoria() {
       <div class="audit-item-card" id="audit-item-${item.id}">
         <div class="audit-item-top">
           <div>
-            <h4 class="audit-item-name">${item.nome}</h4>
-            <div style="font-size: 0.85rem; color: #64748b; margin-top: 2px;">
+            <h3 class="audit-item-name">${item.nome}</h3>
+            <div style="font-size: 0.85rem; color: #475569; margin-top: 2px;">
               Submetido por: <strong>${item.submetidoPor || 'Cidadão'}</strong> em ${item.dataSubmissao || 'Recente'}
             </div>
           </div>
-          <span class="audit-badge-pending">⏳ Aguardando Validação</span>
+          <span class="audit-badge-pending"><span aria-hidden="true">⏳</span> Aguardando Validação</span>
         </div>
 
         <div class="audit-item-info-grid">
           <div class="audit-info-cell">
-            <span class="lbl">📍 Endereço:</span> ${item.endereco}
+            <span class="lbl"><span aria-hidden="true">📍</span> Endereço:</span> ${item.endereco}
           </div>
           <div class="audit-info-cell">
-            <span class="lbl">🌐 Coordenadas:</span> Lat: ${item.lat}, Lng: ${item.lng}
+            <span class="lbl"><span aria-hidden="true">🌐</span> Coordenadas:</span> Lat: ${item.lat}, Lng: ${item.lng}
           </div>
           <div class="audit-info-cell">
-            <span class="lbl">⏰ Horário:</span> ${item.horario || 'Não informado'}
+            <span class="lbl"><span aria-hidden="true">⏰</span> Horário:</span> ${item.horario || 'Não informado'}
           </div>
           <div class="audit-info-cell">
-            <span class="lbl">📞 Contato:</span> ${item.telefone || 'Não informado'}
+            <span class="lbl"><span aria-hidden="true">📞</span> Contato:</span> ${item.telefone || 'Não informado'}
           </div>
         </div>
 
@@ -591,19 +602,19 @@ function renderizarFilaAuditoria() {
 
         ${item.observacoes ? `
           <div style="font-size: 0.85rem; background: #fff; padding: 0.6rem 0.85rem; border-radius: 6px; border: 1px dashed #cbd5e1; color: #475569;">
-            💬 <em>"${item.observacoes}"</em>
+            <span aria-hidden="true">💬</span> <em>"${item.observacoes}"</em>
           </div>
         ` : ''}
 
         <div class="audit-item-actions">
-          <button class="btn btn-danger btn-sm" onclick="rejeitarPontoAuditoria(${item.id})">
-            ✖ Rejeitar Submissão
+          <button type="button" class="btn btn-danger btn-sm" onclick="rejeitarPontoAuditoria(${item.id})">
+            <span aria-hidden="true">✖</span> Rejeitar Submissão
           </button>
-          <button class="btn btn-outline btn-sm" onclick="abrirEdicaoPonto(${item.id})">
-            ✏️ Editar Dados
+          <button type="button" class="btn btn-outline btn-sm" onclick="abrirEdicaoPonto(${item.id})">
+            <span aria-hidden="true">✏️</span> Editar Dados
           </button>
-          <button class="btn btn-primary btn-sm" onclick="aprovarPontoAuditoria(${item.id})">
-            ✔ Validar e Publicar no Mapa
+          <button type="button" class="btn btn-primary btn-sm" onclick="aprovarPontoAuditoria(${item.id})">
+            <span aria-hidden="true">✔</span> Validar e Publicar no Mapa
           </button>
         </div>
       </div>
@@ -744,6 +755,7 @@ function abrirEdicaoPonto(pontoId) {
     });
 
     modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
   }
 }
 
@@ -752,7 +764,10 @@ function abrirEdicaoPonto(pontoId) {
  */
 function fecharModalEdicao() {
   const modal = document.getElementById('modal-edicao');
-  if (modal) modal.classList.remove('open');
+  if (modal) {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
   AppState.pontoEmEdicaoId = null;
 }
 
@@ -876,11 +891,11 @@ function renderizarIniciativas() {
     <article class="initiative-card">
       <div>
         <div class="initiative-card-top">
-          <div class="initiative-icon">${item.icone}</div>
+          <div class="initiative-icon" aria-hidden="true">${item.icone}</div>
           <div class="initiative-info">
             <h3 class="initiative-title">${item.nome}</h3>
             <span class="initiative-scope-badge ${item.escopo.toLowerCase()}">
-              ${item.escopo === 'Brasil' ? '🇧🇷 Brasil' : '🌐 Internacional'}
+              ${item.escopo === 'Brasil' ? '<span aria-hidden="true">🇧🇷</span> Brasil' : '<span aria-hidden="true">🌐</span> Internacional'}
             </span>
           </div>
         </div>
@@ -892,9 +907,9 @@ function renderizarIniciativas() {
         </div>
       </div>
 
-      <a href="${item.website}" target="_blank" rel="noopener noreferrer" class="initiative-btn" aria-label="Acessar site oficial da ${item.nome}">
+      <a href="${item.website}" target="_blank" rel="noopener noreferrer" class="initiative-btn" aria-label="Visitar Site Oficial — ${item.nome} (abre em nova aba)">
         <span>Visitar Site Oficial</span>
-        <span>↗</span>
+        <span aria-hidden="true">↗</span>
       </a>
     </article>
   `).join('');
@@ -953,6 +968,7 @@ function abrirModalCadastro() {
   const modal = document.getElementById('modal-cadastro');
   if (modal) {
     modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
 }
@@ -961,6 +977,7 @@ function fecharModalCadastro() {
   const modal = document.getElementById('modal-cadastro');
   if (modal) {
     modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 }
@@ -1033,8 +1050,12 @@ function configurarEventosGlobais() {
     chipsContainer.addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
-      chipsContainer.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chipsContainer.querySelectorAll('.chip').forEach(c => {
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      });
       chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
       AppState.categoriaAtiva = chip.dataset.category;
       filtrarERenderizarPontos();
     });
@@ -1048,8 +1069,12 @@ function configurarEventosGlobais() {
 
   viewBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      viewBtns.forEach(b => b.classList.remove('active'));
+      viewBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       const mode = btn.dataset.mode;
       AppState.modoVisualizacao = mode;
 
@@ -1079,8 +1104,12 @@ function configurarEventosGlobais() {
   const initFilterBtns = document.querySelectorAll('.init-filter-btn');
   initFilterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      initFilterBtns.forEach(b => b.classList.remove('active'));
+      initFilterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       AppState.filtroIniciativa = btn.dataset.scope;
       renderizarIniciativas();
     });
@@ -1098,7 +1127,7 @@ function configurarEventosGlobais() {
     formEdicao.addEventListener('submit', processarSalvarEdicao);
   }
 
-  // 8. Fechamento de Modais clicando fora
+  // 8. Fechamento de Modais clicando fora ou com Escape
   window.addEventListener('click', (e) => {
     const modalCadastro = document.getElementById('modal-cadastro');
     const modalAuditoria = document.getElementById('modal-auditoria');
@@ -1109,13 +1138,32 @@ function configurarEventosGlobais() {
     if (e.target === modalEdicao) fecharModalEdicao();
   });
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (document.getElementById('modal-edicao')?.classList.contains('open')) {
+      fecharModalEdicao();
+    } else if (document.getElementById('modal-cadastro')?.classList.contains('open')) {
+      fecharModalCadastro();
+    } else if (document.getElementById('modal-auditoria')?.classList.contains('open')) {
+      fecharPainelAuditoria();
+    }
+  });
+
   // 9. Menu Mobile
   const menuToggle = document.getElementById('menu-toggle');
   const navLinks = document.getElementById('nav-links');
   if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    menuToggle.addEventListener('click', () => {
+      const aberto = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+      menuToggle.setAttribute('aria-label', aberto ? 'Fechar Menu' : 'Abrir Menu');
+    });
     navLinks.querySelectorAll('a').forEach(l => {
-      l.addEventListener('click', () => navLinks.classList.remove('open'));
+      l.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir Menu');
+      });
     });
   }
 }
