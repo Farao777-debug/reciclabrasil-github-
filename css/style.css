@@ -408,8 +408,7 @@ input:focus, select:focus, textarea:focus {
    ========================================================================== */
 .search-filter-section {
   padding: 2rem 0;
-  position: sticky;
-  top: 74px;
+  position: static;
   z-index: 900;
   background: rgba(248, 250, 252, 0.95);
   backdrop-filter: blur(8px);
